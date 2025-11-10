@@ -420,7 +420,14 @@ class Danisen(commands.Cog):
     def rejoin_queue(self, player):
         if self.queue_status == False:
             return
+        #Check if in Queue already
+        if discord_id in self.in_queue and self.in_queue[discord_id][0]:
+            return
 
+        #check if in a match already
+        if discord_id in self.in_match and self.in_match[discord_id]:
+            return
+        
         res = self.database_cur.execute(f"SELECT * FROM players WHERE discord_id={player['discord_id']} AND character='{player['character']}'")
         db_player = res.fetchone()
         if not db_player:
